@@ -1,8 +1,9 @@
 import QtQuick
 
 // Sound for the whole game, behind one small interface. The real player
-// (SoundBank.qml) needs Qt Multimedia, which not every Omarchy install has,
-// so it is loaded at run time: without it, the game is simply silent.
+// (SoundBank.qml) needs Qt Multimedia, which Omarchy 4.5+ includes but a
+// user can remove, so it is loaded at run time: without it, the game is
+// simply silent.
 Item {
   id: root
   property real music: 0.6

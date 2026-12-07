@@ -29,8 +29,8 @@ o.bind("SUPER + SHIFT + H", "Hueometry", "omarchy-shell shell summon io.github.b
 
 ## Sound
 
-Sound needs Qt Multimedia, which not every Omarchy install includes. Without
-it the game plays silently. To add it:
+Sound needs Qt Multimedia, which Omarchy 4.5 and later include. If it has
+been removed, the game plays silently. To add it back:
 
 ```sh
 omarchy-pkg-add qt6-multimedia
