@@ -292,8 +292,8 @@ All defaults in plan.md section 10 were accepted, except:
   Settings note stay.
 - Lean stays at 4.34.0 although 4.36.0 is out: it builds the kernel of
   Bend 2.0.40's `--verdict`, the pairing checked at gate zero, and Bend has
-  no newer release. elan stays at v4.4.0: `bin/setup` uses that pin only
-  where elan is missing.
+  no newer release. elan stays at v4.4.0 although v4.5.0 is out:
+  `bin/setup` uses that pin only where elan is missing.
 - Known limitation: if the plugin is open when the session locks, its music
   plays on behind the lock screen (on 4.5 too). 4.6's plugin API has a
   `sessionLocked`, but the shell binds it on the plugin's `shell` only for
