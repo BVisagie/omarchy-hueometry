@@ -284,7 +284,8 @@ All defaults in plan.md section 10 were accepted, except:
   icon in the dock and the apps grid, and launched from the grid.
 - 4.6's `OverlayWindow` logs "Binding loop detected for property
   scaleReady" on opening. Omarchy's own menu, app grid and image picker log
-  it too; it is the shell's, and harmless.
+  it too, so it is the shell's; it had no visible effect on the monitor
+  tested.
 - Qt Multimedia is in Omarchy's base packages from 4.5, and a migration
   adds it to older installs, so the silent fallback (Technology, above) now
   covers only an install where it was removed. The fallback and the
@@ -295,6 +296,7 @@ All defaults in plan.md section 10 were accepted, except:
   where elan is missing.
 - Known limitation: if the plugin is open when the session locks, its music
   plays on behind the lock screen (on 4.5 too). 4.6's plugin API has a
-  `sessionLocked`, but the shell binds it only for plugins of kind `bar`;
-  for this plugin (`overlay`, `bar-widget`) it never changes, so it cannot
-  pause the sound.
+  `sessionLocked`, but the shell binds it on the plugin's `shell` only for
+  plugins of kind `bar`; for this plugin (`overlay`, `bar-widget`) the
+  overlay, which plays the sound, never sees it change. The bar orb does
+  get the bar's `sessionLocked`, but only while it is on a bar.
