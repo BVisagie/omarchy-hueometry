@@ -277,7 +277,14 @@ All defaults in plan.md section 10 were accepted, except:
 - `tools/check/overlay.sh` runs the overlay inside a stand-in
   `OverlayWindow` (a plain item), so it says nothing about the shell's own
   window; the plugin's lint against the installed shell and a summon on a
-  real desktop do.
+  real desktop do. On 4.6.0, with one 3840x2160 monitor at scale 1.6, the
+  overlay opened sharp at the monitor's full size from the bar orb and by
+  command, took keys at once, closed with Escape and Q, and opened again.
+  More than one monitor was not tried. The installed app showed with its
+  icon in the dock and the apps grid, and launched from the grid.
+- 4.6's `OverlayWindow` logs "Binding loop detected for property
+  scaleReady" on opening. Omarchy's own menu, app grid and image picker log
+  it too; it is the shell's, and harmless.
 - Qt Multimedia is in Omarchy's base packages from 4.5, and a migration
   adds it to older installs, so the silent fallback (Technology, above) now
   covers only an install where it was removed. The fallback and the
