@@ -59,9 +59,10 @@ To open it with a key, add to `~/.config/hypr/bindings.lua`:
 o.bind("SUPER + SHIFT + H", "Hueometry", "omarchy-shell shell summon io.github.bvisagie.hueometry '{}'")
 ```
 
-Sound needs Qt Multimedia
-(`omarchy-pkg-add qt6-multimedia`); without it the plugin plays silently. To
-remove it: `omarchy plugin remove io.github.bvisagie.hueometry`.
+Sound needs Qt Multimedia, which Omarchy 4.5 and later include; if it has
+been removed, the plugin plays silently (`omarchy-pkg-add qt6-multimedia`
+brings it back). To remove the plugin:
+`omarchy plugin remove io.github.bvisagie.hueometry`.
 
 The main menu shows the version in its bottom corner: `v0.2.1` for a
 release, or with the commit (`v0.2.1 · 9323709`) for a build made from any

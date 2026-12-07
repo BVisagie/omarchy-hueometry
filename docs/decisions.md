@@ -260,3 +260,34 @@ All defaults in plan.md section 10 were accepted, except:
 - Screens still scroll above 100%, below the designed size, and in Settings
   when the note that Qt Multimedia is missing is shown; a "more" cue then
   marks that there is more below.
+
+## Omarchy 4.6 (2026-12-07)
+
+- Checked live on Omarchy 4.6.0 (Qt 6.12.1, Quickshell 0.3.2); 4.5.0 by
+  comparing its source with 4.6.0's, since this machine can no longer run
+  it. No change to the game, the engine or the plugin was needed.
+- What changed in the shell parts the plugin uses: `OverlayWindow` no
+  longer binds `screen` (the compositor puts it on the focused monitor,
+  with a 250 ms reveal fallback); `BarWidget` gains optional
+  `inTraySection` and `underFullscreen`; `qs.Ui` adds a `WheelScroll` of
+  its own. The name does not clash: `plugin/Overlay.qml` imports
+  `Hueometry` after `qs.Ui` and uses neither, and the shared module never
+  imports `qs.Ui`. The manifest schema, `omarchy plugin validate`,
+  `omarchy plugin add` and `omarchy-shell shell summon` are unchanged.
+- `tools/check/overlay.sh` runs the overlay inside a stand-in
+  `OverlayWindow` (a plain item), so it says nothing about the shell's own
+  window; the plugin's lint against the installed shell and a summon on a
+  real desktop do.
+- Qt Multimedia is in Omarchy's base packages from 4.5, and a migration
+  adds it to older installs, so the silent fallback (Technology, above) now
+  covers only an install where it was removed. The fallback and the
+  Settings note stay.
+- Lean stays at 4.34.0 although 4.36.0 is out: it builds the kernel of
+  Bend 2.0.40's `--verdict`, the pairing checked at gate zero, and Bend has
+  no newer release. elan stays at v4.4.0: `bin/setup` uses that pin only
+  where elan is missing.
+- Known limitation: if the plugin is open when the session locks, its music
+  plays on behind the lock screen (on 4.5 too). 4.6's plugin API has a
+  `sessionLocked`, but the shell binds it only for plugins of kind `bar`;
+  for this plugin (`overlay`, `bar-widget`) it never changes, so it cannot
+  pause the sound.
