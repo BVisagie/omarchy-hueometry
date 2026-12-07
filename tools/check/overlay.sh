@@ -10,9 +10,9 @@ if ! command -v quickshell >/dev/null; then
 fi
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-cp -r "$ROOT/tests/shell/." "$work/"
+cp -R "$ROOT/tests/shell/." "$work/"
 mkdir -p "$work/plugin"
-cp -r "$ROOT/dist/plugin/." "$work/plugin/"
+cp -R "$ROOT/dist/plugin/." "$work/plugin/"
 # the version the shell would pass from the manifest
 version=$(sed -n 's/^ *"version": "\([^"]*\)".*/\1/p' "$ROOT/dist/plugin/manifest.json")
 [[ -n "$version" ]] || { echo "dist/plugin/manifest.json has no version" >&2; exit 1; }

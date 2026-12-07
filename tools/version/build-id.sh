@@ -15,7 +15,7 @@ dirty=""
 if [[ -n "$(git status --porcelain --untracked-files=no 2>/dev/null)" ]]; then
   dirty="+"
 fi
-if [[ -z "$dirty" ]] && git tag --points-at HEAD 2>/dev/null | grep -Fqx -- "v$1"; then
+if [[ -z "$dirty" ]] && grep -Fqx -- "v$1" < <(git tag --points-at HEAD 2>/dev/null); then
   exit 0
 fi
 id=$(git rev-parse --short=7 HEAD 2>/dev/null) || exit 0

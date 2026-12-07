@@ -11,7 +11,7 @@ cp "$ROOT"/plugin/{manifest.json,Overlay.qml,BarWidget.qml,README.md} "$OUT/"
 cp "$ROOT"/LICENSE "$ROOT"/LICENSE-ASSETS "$ROOT"/LICENSE-OFL "$OUT/"
 [[ -f "$ROOT/ASSETS.md" ]] && cp "$ROOT/ASSETS.md" "$OUT/"
 [[ -f "$ROOT/plugin/preview.png" ]] && cp "$ROOT/plugin/preview.png" "$OUT/"
-cp -r "$ROOT/qml/Hueometry" "$OUT/Hueometry"
+cp -R "$ROOT/qml/Hueometry" "$OUT/Hueometry"
 # stamp which commit this is into the overlay: exactly one marker, or the
 # build id would be lost without a word
 marker="@HUEOMETRY_BUILD@"
@@ -23,7 +23,7 @@ fi
 version=$(sed -n 's/^ *"version": "\([^"]*\)".*/\1/p' "$OUT/manifest.json")
 build=$("$ROOT/tools/version/build-id.sh" "$version")
 sed -i "s|$marker|$build|" "$OUT/Overlay.qml"
-if find "$OUT" -type l | grep -q .; then
+if [[ -n "$(find "$OUT" -type l)" ]]; then
   echo "the plugin must not contain symlinks" >&2
   exit 1
 fi
