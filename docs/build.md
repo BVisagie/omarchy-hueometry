@@ -48,8 +48,7 @@ sounds are synthesised (see ASSETS.md).
 The work landed in checkpoints, each reviewed before the next began.
 
 A Foundation
- 1 Add agent instruction files as they are (AGENTS.md, CLAUDE.md, .agents,
-   .claude).
+ 1 Add agent instruction files (AGENTS.md, CLAUDE.md).
  2 Skeleton: README, LICENSE, LICENSE-ASSETS (CC BY-SA 4.0), .gitignore,
    CHANGELOG, folder layout.
  3 AGENTS.md project rules (agent-instructions skill): Bend commands, laws

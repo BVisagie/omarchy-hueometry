@@ -11,9 +11,8 @@ user now asks to conclude every technology choice.
   installed. node v26, qmake6, clang present. bend not installed.
 - `omarchy-plugin-add` does `git clone <url>` of the whole repo, reads
   manifest.json at the clone root. `omarchy-plugin-validate` refuses ANY
-  symlink anywhere in the folder (except .git). This repo has the symlink
-  `.claude/skills -> ../.agents/skills`, required by the owner's working
-  agreement. So this repo cannot itself be the marketplace plugin.
+  symlink anywhere in the folder (except .git). This repo had a symlink
+  then (since removed), so it could not itself be the marketplace plugin.
 - Marketplace plugins are QML loaded into the long-running omarchy-shell
   (Quickshell) process. Kinds: bar-widget, panel, overlay (fullscreen),
   menu, service, bar. A plugin cannot deliver a compiled binary or run a
